@@ -1,6 +1,24 @@
 const menuOptions = document.getElementsByClassName("option");
+const gameSurface = document.createElement("div");
+const gameRoot = document.getElementById("game-root");
+gameSurface.classList.add("game-surface");
 
+let score = 0;
 let currentOption = 0;
+
+gameSurface.innerHTML = `
+<div class="in-game-header">
+    <div id="end-game-btn">
+        <img src="/assets/close.svg" alt="end game" title="End Game">
+    </div>
+    <div>
+        <p id="score-display">Score: ${score}</p>
+    </div>
+</div>
+<div class="snake-bounding-box">
+
+</div>
+`
 
 function changeSelection(option) {
     for (const menuOption of menuOptions) {
@@ -10,11 +28,21 @@ function changeSelection(option) {
     menuOptions[option].classList.add("highlighted");
 }
 
+function startNewGame(){
+    gameRoot.appendChild(gameSurface);
+    document.getElementById("end-game-btn").addEventListener("click", () => window.location.reload())
+    const scoreDisplay = document.getElementById("score-display");
+    function updateScore(score) {
+        scoreDisplay.innerText = `Score: ${score}`;
+    }
+
+}
+
 function openSelection() {
     document.getElementById("menu").remove()
     switch (currentOption){
         case 0:
-            console.log("Starting new game...");
+            startNewGame();
             break;
         case 1:
             console.log("Opening scores list");

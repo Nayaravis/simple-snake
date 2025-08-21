@@ -3,7 +3,6 @@
     padding: 0;
     color: white;
     user-select: none;
-    cursor: none;
 }
 
 .game-area {
@@ -105,4 +104,38 @@ header {
     100% {
         transform: translateX(-5px);
     }
+}
+
+.game-surface {
+    min-width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-surface .in-game-header > div > img {
+    height: 32px;
+    padding: 0;
+    fill: black;
+}
+
+.game-surface .in-game-header {
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-size: xx-large;
+}
+
+.game-surface .snake-bounding-box {
+    flex: 1;
+    margin: 20px;
+    margin-top: 0px;
+    border: solid 2px white;
+}
+
+#end-game-btn {
+    cursor: pointer;
 }
