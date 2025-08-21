@@ -1,0 +1,73 @@
+* {
+    margin: 0;
+    padding: 0;
+    color: white;
+    user-select: none;
+    cursor: none;
+}
+
+.game-area {
+    width: 100vw;
+    height: 100vh;
+    background-color: black;
+    box-sizing: border-box;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+header {
+    font-family: "Bytesized", sans-serif;
+    font-weight: 400;
+    font-size: 150px;
+    font-style: normal;
+    width: fit-content;
+    margin: auto;
+}
+
+.menu-options {
+    padding-block: 50px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+    font-family: "Pixelify Sans", sans-serif;
+    font-optical-sizing: auto;
+    margin: auto;
+    max-width: 540px;
+}
+
+.menu-options .option{
+    font-size: xx-large;
+    display: flex;
+    align-items: center;
+}
+
+.option::before{
+    content: '';
+    height: 45px;
+    width: 45px;
+}
+
+.highlighted::before {
+    content: url("assets/chevron-up-solid.svg") / "select highlighter";
+    height: 45px;
+    width: 45px;
+    animation: highlight 1s infinite cubic-bezier(1, 0.47, 0.31, 0.74); 
+}
+
+@keyframes highlight {
+    0% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(0px);
+    }
+    100% {
+        transform: translateX(-5px);
+    }
+}
